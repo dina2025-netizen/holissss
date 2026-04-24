@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> verificar</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Números (Par/Impar)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 20px auto; /* Añadido margen superior e inferior */
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .resultado { /* Cambiado de id a clase para poder usarlo en varios resultados */
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            text-align: center;
+            font-weight: bold;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .positivo {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .negativo {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .cero {
+            background-color: #cfe2ff;
+            color: #004085;
+        }
+        .par {
+            background-color: #d1ecf1; /* Azul claro para par */
+            color: #0c5460;
+        }
+        .impar {
+            background-color: #fce8db; /* Naranja claro para impar */
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Verificador de Números</h1>
+
+        <!-- SECCIÓN 1: Positivo, Negativo o Cero -->
+        <h2>1. Verificador Positivo/Negativo/Cero</h2>
+        <label for="numeroPNZInput">Introduce un número:</label>
+        <input type="number" id="numeroPNZInput" placeholder="Escribe un número aquí">
+        <button onclick="verificarNumeroPNZ()">Verificar</button>
+        <div id="resultadoPNZ" class="resultado">
+            <!-- Aquí se mostrará el resultado -->
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- SECCIÓN 2: Par o Impar -->
+        <h2>2. Verificador Par o Impar</h2>
+        <label for="numeroPIInput">Introduce un número entero:</label>
+        <input type="number" id="numeroPIInput" placeholder="Escribe un número aquí">
+        <button onclick="verificarNumeroPI()">Verificar</button>
+        <div id="resultadoPI" class="resultado">
+            <!-- Aquí se mostrará el resultado -->
+        </div>
+    </div>
+
+    <script>
+        // Función para el verificador Positivo/Negativo/Cero
+        function verificarNumeroPNZ() {
+            const numero = parseFloat(document.getElementById('numeroPNZInput').value);
+            const resultadoDiv = document.getElementById('resultadoPNZ');
+
+            // Limpiar clases de estilo previas
+            resultadoDiv.className = 'resultado';
+
+            if (isNaN(numero)) {
+                resultadoDiv.textContent = 'Por favor, introduce un número válido.';
+                resultadoDiv.classList.add('error');
+            } else if (numero > 0) {
+                resultadoDiv.textContent = `El número ${numero} es POSITIVO.`;
+                resultadoDiv.classList.add('positivo');
+            } else if (numero < 0) {
+                resultadoDiv.textContent = `El número ${numero} es NEGATIVO.`;
+                resultadoDiv.classList.add('negativo');
+            } else { // Si no es positivo ni negativo, debe ser cero
+                resultadoDiv.textContent = `El número ${numero} es CERO.`;
+                resultadoDiv.classList.add('cero');
+            }
+        }
+
+        // Función para el verificador Par o Impar
+        function verificarNumeroPI() {
+            // Usamos parseInt porque la paridad se aplica a números enteros
+            const numero = parseInt(document.getElementById('numeroPIInput').value);
+            const resultadoDiv = document.getElementById('resultadoPI');
+
+            // Limpiar clases de estilo previas
+            resultadoDiv.className = 'resultado';
+
+            // Validar si la entrada es un número entero válido
+            if (isNaN(numero)) {
+                resultadoDiv.textContent = 'Por favor, introduce un número entero válido.';
+                resultadoDiv.classList.add('error');
+            } else if (!Number.isInteger(parseFloat(document.getElementById('numeroPIInput').value))) {
+                 resultadoDiv.textContent = 'Por favor, introduce solo números enteros.';
+                 resultadoDiv.classList.add('error');
+            }
+            else if (numero % 2 === 0) { // El operador módulo (%) devuelve el resto de una división
+                resultadoDiv.textContent = `El número ${numero} es PAR.`;
+                resultadoDiv.classList.add('par');
+            } else {
+                resultadoDiv.textContent = `El número ${numero} es IMPAR.`;
+                resultadoDiv.classList.add('impar');
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Sencilla</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .calculadora {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            width: 300px;
+        }
+        .display {
+            background-color: #444;
+            color: #fff;
+            font-size: 2.5em;
+            text-align: right;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            min-height: 50px;
+            box-sizing: border-box;
+            word-wrap: break-word; /* Para que el texto largo se ajuste */
+        }
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .button {
+            background-color: #555;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-size: 1.5em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .button:hover {
+            background-color: #777;
+        }
+        .button.operator {
+            background-color: #f7923b; /* Color naranja para operadores */
+        }
+        .button.operator:hover {
+            background-color: #e68330;
+        }
+        .button.equals {
+            background-color: #28a745; /* Color verde para el igual */
+        }
+        .button.equals:hover {
+            background-color: #218838;
+        }
+        .button.clear {
+            background-color: #dc3545; /* Color rojo para borrar */
+        }
+        .button.clear:hover {
+            background-color: #c82333;
+        }
+        /* Para el botón de cero, que ocupe dos columnas */
+        .button.zero {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <div class="display" id="display">0</div>
+        <div class="buttons-grid">
+            <button class="button clear" onclick="clearDisplay()">C</button>
+            <button class="button operator" onclick="appendCharacter('/')">÷</button>
+            <button class="button operator" onclick="appendCharacter('*')">×</button>
+            <button class="button" onclick="appendCharacter('7')">7</button>
+            <button class="button" onclick="appendCharacter('8')">8</button>
+            <button class="button" onclick="appendCharacter('9')">9</button>
+            <button class="button operator" onclick="appendCharacter('-')">-</button>
+            <button class="button" onclick="appendCharacter('4')">4</button>
+            <button class="button" onclick="appendCharacter('5')">5</button>
+            <button class="button" onclick="appendCharacter('6')">6</button>
+            <button class="button operator" onclick="appendCharacter('+')">+</button>
+            <button class="button" onclick="appendCharacter('1')">1</button>
+            <button class="button" onclick="appendCharacter('2')">2</button>
+            <button class="button" onclick="appendCharacter('3')">3</button>
+            <button class="button equals" onclick="calculateResult()">=</button>
+            <button class="button zero" onclick="appendCharacter('0')">0</button>
+            <button class="button" onclick="appendCharacter('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = ''; // Almacena la expresión que el usuario está construyendo
+        const display = document.getElementById('display');
+
+        // Función para agregar números o operadores al display
+        function appendCharacter(char) {
+            // Evitar múltiples ceros al inicio (ej: 007)
+            if (currentInput === '0' && char !== '.' && !isNaN(char)) {
+                currentInput = char;
+            }
+            // Evitar múltiples puntos decimales en un mismo número
+            else if (char === '.' && currentInput.includes('.')) {
+                // Puedes refinar esto para permitir puntos después de un operador, ej: "5 + ."
+                // Por ahora, simplemente no lo añade si ya hay un punto en el número actual
+                return;
+            }
+            else {
+                currentInput += char;
+            }
+            display.textContent = currentInput;
+        }
+
+        // Función para borrar el display
+        function clearDisplay() {
+            currentInput = '';
+            display.textContent = '0'; // Mostrar un 0 por defecto al limpiar
+        }
+
+        // Función para calcular el resultado
+        function calculateResult() {
+            try {
+                // Reemplazar los símbolos de multiplicación y división por los de JavaScript
+                const expression = currentInput.replace(/×/g, '*').replace(/÷/g, '/');
+                // Usar eval() para calcular el resultado de la expresión
+                let result = eval(expression);
+
+                // Manejar números flotantes para evitar errores de precisión comunes
+                if (result % 1 !== 0) { // Si tiene decimales
+                    result = parseFloat(result.toFixed(8)); // Limitar a 8 decimales
+                }
+
+                display.textContent = result;
+                currentInput = result.toString(); // El resultado se convierte en el nuevo input
+            } catch (error) {
+                display.textContent = 'Error'; // Mostrar "Error" si la expresión es inválida
+                currentInput = ''; // Limpiar el input para empezar de nuevo
+            }
+        }
+
+        // Añadir soporte para teclado (opcional, pero mejora mucho la experiencia)
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+
+            if ((key >= '0' && key <= '9') || key === '.') {
+                appendCharacter(key);
+            } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+                appendCharacter(key);
+            } else if (key === 'Enter' || key === '=') {
+                calculateResult();
+                event.preventDefault(); // Evita que se active un botón si tiene foco
+            } else if (key === 'Backspace') {
+                // Eliminar el último caracter
+                currentInput = currentInput.slice(0, -1);
+                display.textContent = currentInput === '' ? '0' : currentInput;
+            } else if (key === 'Escape') { // Tecla Esc para borrar todo
+                clearDisplay();
+            }
+        });
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas Web</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-wrap: wrap; /* Permite que las secciones se envuelvan en pantallas pequeñas */
+            gap: 30px; /* Espacio entre las secciones */
+            justify-content: center;
+        }
+
+        .section-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* --- Estilos para Tabla de Multiplicar --- */
+        .multiplicar-container label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .multiplicar-container input[type="number"] {
+            width: calc(100% - 22px); /* Ajuste para padding y borde */
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .multiplicar-container button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        .multiplicar-container button:hover {
+            background-color: #0056b3;
+        }
+
+        #tablaMultiplicarResultado {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e9f5ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            min-height: 100px;
+            max-height: 300px; /* Limita la altura */
+            overflow-y: auto; /* Permite desplazamiento si la tabla es muy larga */
+        }
+
+        #tablaMultiplicarResultado p {
+            margin: 5px 0;
+            font-size: 1.1em;
+            color: #495057;
+        }
+        #tablaMultiplicarResultado p:nth-child(even) { /* Estilo para filas pares */
+            background-color: #dbeaff;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* --- Estilos para Lista de Tareas --- */
+        .tareas-container input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .tareas-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .tareas-container button:hover {
+            background-color: #218838;
+        }
+
+        #listaTareas {
+            list-style: none; /* Quita los puntos de la lista */
+            padding: 0;
+        }
+
+        #listaTareas li {
+            background-color: #f8f9fa;
+            border: 1px solid #e2e6ea;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1em;
+            color: #495057;
+            word-break: break-word; /* Para que el texto largo se ajuste */
+        }
+
+        #listaTareas li.completed {
+            text-decoration: line-through;
+            color: #888;
+            background-color: #e9ecef;
+        }
+
+        #listaTareas li .task-text {
+            flex-grow: 1; /* Permite que el texto ocupe el espacio disponible */
+            margin-right: 10px;
+            cursor: pointer; /* Indica que se puede hacer clic para marcar como completado */
+        }
+
+        #listaTareas li .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+
+        #listaTareas li .delete-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sección de Tabla de Multiplicar -->
+    <div class="section-container multiplicar-container">
+        <h2>Generador de Tabla de Multiplicar</h2>
+        <label for="numeroMultiplicar">Introduce un número para la tabla:</label>
+        <input type="number" id="numeroMultiplicar" value="5" min="1">
+        <button onclick="generarTablaMultiplicar()">Generar Tabla</button>
+        <div id="tablaMultiplicarResultado">
+            <!-- Aquí se mostrará la tabla de multiplicar -->
+            <p>La tabla del 5:</p>
+            <p>5 x 1 = 5</p>
+            <p>5 x 2 = 10</p>
+            <p>...</p>
+        </div>
+    </div>
+
+    <!-- Sección de Lista de Tareas -->
+    <div class="section-container tareas-container">
+        <h2>Mi Lista de Tareas</h2>
+        <label for="nuevaTarea">Nueva tarea:</label>
+        <input type="text" id="nuevaTarea" placeholder="Escribe tu tarea aquí">
+        <button onclick="agregarTarea()">Añadir Tarea</button>
+        <ul id="listaTareas">
+            <!-- Las tareas se añadirán aquí dinámicamente -->
+            <li>
+                <span class="task-text">Hacer la compra</span>
+                <button class="delete-btn">Eliminar</button>
+            </li>
+            <li class="completed">
+                <span class="task-text">Pasear al perro</span>
+                <button class="delete-btn">Eliminar</button>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // --- Lógica para Tabla de Multiplicar ---
+        function generarTablaMultiplicar() {
+            const numero = parseInt(document.getElementById('numeroMultiplicar').value);
+            const resultadoDiv = document.getElementById('tablaMultiplicarResultado');
+            resultadoDiv.innerHTML = ''; // Limpia resultados anteriores
+
+            if (isNaN(numero) || numero <= 0) {
+                resultadoDiv.innerHTML = '<p style="color: red;">Por favor, introduce un número válido y positivo.</p>';
+                return;
+            }
+
+            resultadoDiv.innerHTML += `<p><strong>Tabla del ${numero}:</strong></p>`;
+            for (let i = 1; i <= 10; i++) { // Multiplicamos hasta 10, puedes cambiarlo
+                resultadoDiv.innerHTML += `<p>${numero} x ${i} = ${numero * i}</p>`;
+            }
+        }
+
+        // Generar la tabla por defecto al cargar la página
+        document.addEventListener('DOMContentLoaded', generarTablaMultiplicar);
+
+
+        // --- Lógica para Lista de Tareas ---
+        function agregarTarea() {
+            const nuevaTareaInput = document.getElementById('nuevaTarea');
+            const textoTarea = nuevaTareaInput.value.trim(); // .trim() elimina espacios en blanco al inicio/final
+
+            if (textoTarea === '') {
+                alert('Por favor, escribe una tarea.');
+                return;
+            }
+
+            const listaTareasUL = document.getElementById('listaTareas');
+
+            // Crear el elemento de la lista (<li>)
+            const li = document.createElement('li');
+
+            // Crear el span para el texto de la tarea
+            const span = document.createElement('span');
+            span.textContent = textoTarea;
+            span.classList.add('task-text');
+            span.onclick = function() {
+                li.classList.toggle('completed'); // Alternar la clase 'completed'
+            };
+
+            // Crear el botón de eliminar
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Eliminar';
+            deleteButton.classList.add('delete-btn');
+            deleteButton.onclick = function() {
+                listaTareasUL.removeChild(li); // Eliminar el <li> de la lista
+            };
+
+            // Añadir el span y el botón al <li>
+            li.appendChild(span);
+            li.appendChild(deleteButton);
+
+            // Añadir el <li> a la lista <ul>
+            listaTareasUL.appendChild(li);
+
+            // Limpiar el campo de entrada
+            nuevaTareaInput.value = '';
+            nuevaTareaInput.focus(); // Vuelve a enfocar el input para añadir otra tarea
+        }
+
+        // Opcional: Permitir añadir tarea con la tecla Enter
+        document.getElementById('nuevaTarea').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                agregarTarea();
+            }
+        });
+
+        // Tareas de ejemplo al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Eliminar los ejemplos estáticos del HTML antes de añadir dinámicamente
+            document.getElementById('listaTareas').innerHTML = '';
+
+            const tareasIniciales = [
+                { text: 'Estudiar JavaScript', completed: false },
+                { text: 'Preparar la cena', completed: true },
+                { text: 'Llamar a un amigo', completed: false }
+            ];
+
+            tareasIniciales.forEach(tareaData => {
+                const listaTareasUL = document.getElementById('listaTareas');
+                const li = document.createElement('li');
+
+                const span = document.createElement('span');
+                span.textContent = tareaData.text;
+                span.classList.add('task-text');
+                span.onclick = function() {
+                    li.classList.toggle('completed');
+                };
+                if (tareaData.completed) {
+                    li.classList.add('completed');
+                }
+
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Eliminar';
+                deleteButton.classList.add('delete-btn');
+                deleteButton.onclick = function() {
+                    listaTareasUL.removeChild(li);
+                };
+
+                li.appendChild(span);
+                li.appendChild(deleteButton);
+                listaTareasUL.appendChild(li);
+            });
+        });
+
+    </script>
+
+</body>
+</html>
+    
+</body>
+</html>
